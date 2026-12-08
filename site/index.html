@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analiza konkurencji – ceny deweloperów</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Analiza konkurencji – ceny deweloperów</h1>
+    <p id="meta" class="muted">Ładowanie danych…</p>
+    <nav id="tabs" class="tabs" role="tablist"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="kpi" class="kpis"></section>
+
+  <section class="filters">
+    <label>Typ
+      <select id="f-typ">
+        <option value="">wszystkie</option>
+        <option value="Mieszkanie">mieszkania</option>
+        <option value="Dom">domy</option>
+      </select>
+    </label>
+    <label>Metraż od <input id="f-od" type="number" min="0" step="1" placeholder="m²"></label>
+    <label>do <input id="f-do" type="number" min="0" step="1" placeholder="m²"></label>
+    <label class="grow">Szukaj <input id="f-q" type="search" placeholder="deweloper, inwestycja, miejscowość"></label>
+    <label class="chk"><input id="f-reczne" type="checkbox" checked> pokaż też inwestycje bez cennika</label>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Inwestycje</h2>
+      <span class="muted small">Kliknij wiersz, żeby zobaczyć standard, lokale i trend.</span>
+    </div>
+    <div class="scroll">
+      <table id="t-inw" class="grid">
+        <thead><tr>
+          <th data-s="deweloper">Deweloper</th><th data-s="inwestycja">Inwestycja</th><th>Typ</th>
+          <th data-s="pow" class="num">Metraż m²</th><th data-s="cena" class="num">Cena</th>
+          <th data-s="m2" class="num">Cena za m²</th><th data-s="med" class="num">Mediana zł/m²</th>
+          <th data-s="zt" class="num">Zmiana tydz.</th><th data-s="zm" class="num">Zmiana mies.</th>
+          <th data-s="n" class="num">W ofercie<br><span class="muted small">teraz / tydz. / mies.</span></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Zmiany cen</h2>
+      <div class="seg" id="zm-okres">
+        <button data-v="tydz" class="on">tydzień</button><button data-v="mies">miesiąc</button>
+      </div>
+    </div>
+    <div id="zmiany"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Cena za m² według metrażu</h2>
+      <span class="muted small">Mediana ceny za m² lokali w ofercie, w przedziałach powierzchni.</span>
+    </div>
+    <div class="scroll"><table id="t-przedzialy" class="grid compact"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Pobierz</h2>
+    <p id="pobierz"></p>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary><h2 class="inline">Źródła danych i uwagi</h2></summary>
+      <ul class="notes">
+        <li>Ceny ofertowe z cenników, które deweloperzy codziennie publikują na <a href="https://dane.gov.pl" target="_blank" rel="noopener">dane.gov.pl</a> (ustawa o jawności cen). To nie są ceny transakcyjne.</li>
+        <li>„Zmiana tydz./mies.” to średnia zmiana ceny za m² <b>tych samych lokali</b> względem cennika sprzed 7 i 28 dni. Zmiana średniej ceny w inwestycji mogłaby wynikać tylko z tego, że sprzedały się tańsze lokale.</li>
+        <li>Niektórzy deweloperzy nie podają numerów lokali (oznaczone „bez nr”). Wtedy lokale są dopasowywane po metrażu, więc porównanie jest przybliżone.</li>
+        <li>Typ (mieszkanie/dom) jest taki, jak podał deweloper. Bliźniaki sprzedawane jako lokale mieszkalne są liczone jako mieszkania.</li>
+        <li>Standard wykończenia, działka, liczba pokoi i status pochodzą z ręcznie uzupełnianego pliku <code>dane_reczne/standard.xlsx</code>.</li>
+      </ul>
+      <div class="scroll"><table id="t-zrodla" class="grid compact"></table></div>
+    </details>
+  </section>
+</main>
+
+<footer class="wrap muted small" id="foot"></footer>
+</body>
+</html>

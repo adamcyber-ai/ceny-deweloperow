@@ -1,0 +1,78 @@
+name: Cotygodniowa aktualizacja cen
+
+on:
+  schedule:
+    - cron: "15 5 * * 1"        # w każdy poniedziałek o 05:15 UTC (6:15 zimą / 7:15 latem w Polsce)
+  workflow_dispatch:             # ręczne uruchomienie: zakładka Actions -> Run workflow
+    inputs:
+      wyszukaj:
+        description: "Wyszukaj od nowa deweloperów i zbiory w obszarach (trwa ok. 15–25 min)"
+        type: boolean
+        default: false
+  push:                          # po zmianie danych ręcznych, ustawień albo strony
+    branches: [main]
+    paths: ["dane_reczne/**", "config.yaml", "site/**", "scraper/**"]
+
+permissions:
+  contents: write                # zapis danych do repozytorium
+  pages: write                   # publikacja strony
+  id-token: write
+
+concurrency:
+  group: aktualizacja
+  cancel-in-progress: false
+
+jobs:
+  aktualizuj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalacja bibliotek
+        run: pip install -r requirements.txt
+
+      - name: Wyszukanie zbiorów (tylko na żądanie)
+        if: github.event_name == 'workflow_dispatch' && inputs.wyszukaj
+        run: python scraper/wyszukaj_zbiory.py
+
+      - name: Pobranie cen i przygotowanie raportów
+        run: python scraper/zbierz.py
+
+      - name: Zapis danych w repozytorium
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "Brak zmian w danych."
+          else
+            git commit -m "Dane: $(date -u +%F)"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Przygotowanie strony
+        run: |
+          mkdir -p _site
+          cp -r site/* _site/
+          cp -r data _site/data
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publikuj:
+    needs: aktualizuj
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

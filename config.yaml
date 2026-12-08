@@ -1,0 +1,87 @@
+# ============================================================
+#  Konfiguracja analizy konkurencji (ceny deweloperów)
+#  Ten plik możesz edytować bezpośrednio na GitHubie (ikona ołówka).
+# ============================================================
+
+# Obszary analizy. Lokal trafia do obszaru, jeśli jego GMINA albo MIEJSCOWOŚĆ
+# (z danych dewelopera na dane.gov.pl) jest na liście. Wielkość liter i polskie
+# znaki nie mają znaczenia. Wpis "Poznań|Spławie" oznacza: miejscowość Poznań
+# i ulica zawierająca "Spławie" (przydatne dla osiedli w granicach Poznania).
+obszary:
+  - id: swarzedz
+    nazwa: Swarzędz i okolice
+    gminy: [Swarzędz, Kleszczewo, Kostrzyn]
+    miejscowosci: [Swarzędz, Rabowice, Jasin, Gruszczyn, Zalasewo, Kruszewnia, Garby,
+                   Gortatowo, Łowęcin, Janikowo, Dachowa, Paczkowo, Wierzenica, Kobylnica,
+                   Bogucin, Uzarzewo, Sarbinowo, Karłowice, Wierzonka, Bugaj,
+                   Gowarzewo, Kleszczewo, Tulce, Krerowo, Czerlejno,
+                   Gwiazdowo, Siedleczek, Kostrzyn, Iwno, Siekierki Wielkie, Tanibórz]
+    ulice: ["Poznań|Spławie", "Poznań|Szczepankowo"]
+  - id: komorniki
+    nazwa: Komorniki
+    gminy: [Komorniki]
+    miejscowosci: [Komorniki, Plewiska, Wiry, Głuchowo, Chomęcice, Rosnowo, Rosnówko,
+                   Szreniawa, Łęczyca, Walerianowo, Konstantynowo]
+    ulice: []
+  - id: rokietnica
+    nazwa: Rokietnica
+    gminy: [Rokietnica]
+    miejscowosci: [Rokietnica, Kiekrz, Rostworowo, Żydowo, Bytkowo, Napachanie, Przybroda,
+                   Mrowino, Sobota, Pawłowice, Krzyszkowo, Cerekwica, Rogierówko, Starzyny,
+                   Dalekie]
+    ulice: []
+
+# Przedziały metrażu na stronie (m²): od, do, krok
+przedzialy: {od: 30, do: 200, krok: 10}
+
+# Wyszukiwanie zbiorów danych (raz w miesiącu albo gdy brak listy):
+# 1) wszyscy deweloperzy z kodem pocztowym siedziby zaczynającym się od tych cyfr,
+# 2) plus deweloperzy, których nazwa zawiera któreś z poniższych słów (z całej Polski;
+#    dopasowanie do całych słów).
+wyszukiwanie:
+  kody_pocztowe: ["60", "61", "62", "63", "64"]
+  nazwy: [akropol, agrobex, greenbud, soulbud, souldbud, solbud, pure development, ebest,
+          chronos, global gt, at invest, at inwest, invest complex, sniadecki, śniadecki,
+          jbw invest, skaland, sovo, atal, planetbud, planet-bud, novaform, q2 developer,
+          q2, tmc development, vastint, ronson, robyg, murapol, profit development,
+          nickel, ataner, garvest, bouygues, budimex nieruchomosci, wpm, ewant]
+  odswiez_co_dni: 28
+
+# Ładniejsze nazwy deweloperów (słowo w nazwie spółki -> nazwa na stronie)
+marki:
+  akropol: Akropol
+  agrobex: Agrobex
+  greenbud: Greenbud Development
+  soulbud: Soulbud
+  souldbud: Soulbud
+  solbud: Soulbud
+  pure development: Pure Development
+  ebest: Ebest
+  chronos: Chronos Development
+  global gt: Global GT
+  invest complex: Invest Complex
+  sniadecki: Śniadecki Development
+  jbw: JBW Invest
+  skaland: SKALAND
+  sovo: SOVO Development
+  atal: ATAL
+  planet: PlanetBud
+  novaform: Novaform Polska
+  q2: Q2 Developer
+  tmc: TMC Development
+  bajer: Bajer-Bud
+  ekoinstal: Ekoinstal Projekt
+  marka invest: Marka Invest
+  wtj: WTJ Home
+  cmd group: CMD Group
+  creo: Creo Development
+  vpm: VPM Napachanie
+  gold bud: Gold Bud Deweloper
+  martin group: Martin Group
+  mirmax: Mirmax
+  baraniak: Andrzej Baraniak
+  tedeinvest: Tedeinvest
+  locus: Locus Development
+  el-sar: EL-SAR
+  th4: TH4
+  th5: TH5
