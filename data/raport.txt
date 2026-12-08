@@ -5,4 +5,4 @@ Lokali teraz: 1229, tydzień temu: 1174, miesiąc temu: 1059
 Swarzędz i okolice: 48 inwestycji z danymi, 967 lokali
 Komorniki: 13 inwestycji z danymi, 79 lokali
 Rokietnica: 21 inwestycji z danymi, 176 lokali
-Gotowe w 48 s
+Gotowe w 62 s
