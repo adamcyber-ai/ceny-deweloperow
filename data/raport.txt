@@ -1,7 +1,7 @@
 Zbiorów do pobrania: 72 (lista z 2026-12-07)
 ! błąd zbioru: `Import odfpy` failed.  Use pip, conda, or your preferred package management tool to install the odfpy package.
-Lokali teraz: 1247, tydzień temu: 1156, miesiąc temu: 1115
-Swarzędz i okolice: 47 inwestycji z danymi, 986 lokali
-Komorniki: 13 inwestycji z danymi, 78 lokali
-Rokietnica: 21 inwestycji z danymi, 176 lokali
-Gotowe w 35 s
+Lokali teraz: 1207, tydzień temu: 1114, miesiąc temu: 1090
+Swarzędz i okolice: 46 inwestycji z danymi, 948 lokali
+Komorniki: 13 inwestycji z danymi, 77 lokali
+Rokietnica: 20 inwestycji z danymi, 175 lokali
+Gotowe w 44 s
